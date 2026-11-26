@@ -1,0 +1,6 @@
+{
+  "name": "Archaeological Institute of North America",
+  "description": "Peer-reviewed archaeological research, field excavation grants, cultural heritage preservation, and public lectures since 1884.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
