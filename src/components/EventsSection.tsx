@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { UPCOMING_EVENTS, UpcomingEvent, IMAGES } from '../data/instituteData';
+import { UpcomingEvent, IMAGES } from '../data/instituteData';
 import { ResilientImage } from './ResilientImage';
 
 interface EventsSectionProps {
+  events: UpcomingEvent[];
   onSelectEvent: (event: UpcomingEvent) => void;
   onOpenAllEvents: () => void;
 }
 
-type EventFilter = 'All' | 'Lecture' | 'Zoom Lecture' | 'Screening';
+type EventFilter = 'All' | 'Lecture' | 'Zoom Lecture' | 'Screening' | 'Symposium';
 
 export const EventsSection: React.FC<EventsSectionProps> = ({
+  events,
   onSelectEvent,
   onOpenAllEvents,
 }) => {
@@ -18,31 +20,28 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
 
   const filteredEvents =
     filter === 'All'
-      ? UPCOMING_EVENTS
-      : UPCOMING_EVENTS.filter((ev) => {
-          if (filter === 'Screening') return ev.type === null || ev.type === 'Screening';
-          return ev.type === filter;
-        });
+      ? events
+      : events.filter((ev) => ev.type === filter);
 
   const filterTabs: { value: EventFilter; label: string }[] = [
     { value: 'All', label: 'All' },
     { value: 'Lecture', label: 'Lectures' },
     { value: 'Zoom Lecture', label: 'Zoom' },
     { value: 'Screening', label: 'Screenings' },
+    { value: 'Symposium', label: 'Symposia' },
   ];
 
   return (
     <section
       id="events"
       aria-label="Upcoming Events"
-      className="py-12 sm:py-14 bg-white"
+      className="py-8 sm:py-12 bg-white w-full"
     >
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading + Clean Underline */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-3 mb-7 border-b-2 border-[#00447C]">
-          <h2 className="font-serif text-[2.3rem] sm:text-[2.65rem] text-[#00447C] font-normal leading-none">
+      <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 mb-6 border-b-2 border-[#00447C]">
+          <h2 className="font-serif text-[2rem] sm:text-[2.65rem] text-[#00447C] font-normal leading-none">
             <em className="italic">upcoming</em>{' '}
-            <span className="uppercase tracking-[0.04em] text-[1.95rem] sm:text-[2.25rem]">
+            <span className="uppercase tracking-[0.04em] text-[1.7rem] sm:text-[2.25rem]">
               Events
             </span>
           </h2>
@@ -50,7 +49,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
           <div
             role="group"
             aria-label="Filter upcoming events"
-            className="flex items-center gap-5 text-sm"
+            className="flex flex-wrap items-center gap-4 text-xs sm:text-sm"
           >
             {filterTabs.map((tab) => {
               const active = filter === tab.value;
@@ -72,26 +71,23 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
           </div>
         </div>
 
-        {/* 5-Column Event Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
           {filteredEvents.map((event) => (
             <article
               key={event.id}
               className="flex flex-col bg-white border border-[#C4451D]"
             >
-              <div className="bg-[#C4451D] text-white px-4 py-3 text-center">
-                <time className="text-sm font-normal tracking-wide">
+              <div className="bg-[#C4451D] text-white px-3 py-2.5 text-center">
+                <time className="text-xs sm:text-sm font-normal tracking-wide">
                   {event.date}
                 </time>
               </div>
 
-              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  {event.type && (
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#00447C] mb-2">
-                      {event.type}
-                    </p>
-                  )}
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#00447C] mb-1.5">
+                    {event.type} · {event.time}
+                  </p>
                   <button
                     type="button"
                     onClick={() => onSelectEvent(event)}
@@ -101,26 +97,35 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
                       {event.title}
                     </h3>
                   </button>
+                  <p className="text-xs text-neutral-600 mt-2">
+                    {event.speaker}
+                  </p>
                 </div>
 
-                <div className="pt-4 mt-4">
+                <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={() => onSelectEvent(event)}
-                    className="text-xs font-normal text-[#C4451D] hover:underline underline-offset-4 text-left"
+                    className="text-xs font-normal text-[#C4451D] hover:underline underline-offset-4 text-left truncate"
                   >
                     {event.cityLabel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectEvent(event)}
+                    className="text-xs font-bold text-[#00447C] hover:underline whitespace-nowrap shrink-0"
+                  >
+                    Details →
                   </button>
                 </div>
               </div>
             </article>
           ))}
 
-          {/* Explore More Events Card */}
           <button
             type="button"
             onClick={onOpenAllEvents}
-            className="relative overflow-hidden min-h-[240px] flex flex-col items-center justify-center p-6 text-center bg-[#00447C] text-white group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00447C]"
+            className="relative overflow-hidden min-h-[180px] sm:min-h-[240px] flex flex-col items-center justify-center p-5 text-center bg-[#00447C] text-white group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00447C]"
           >
             <div className="absolute inset-0">
               <ResilientImage
@@ -131,13 +136,13 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[#00447C]/78 group-hover:bg-[#003663]/84 transition-colors"
+                className="absolute inset-0 bg-[#00447C]/80 group-hover:bg-[#003663]/86 transition-colors"
               />
             </div>
 
             <div className="relative flex flex-col items-center">
-              <span className="text-xl uppercase tracking-[0.06em] font-normal leading-snug mb-4">
-                Explore<br />More<br />Events
+              <span className="text-lg sm:text-xl uppercase tracking-[0.06em] font-normal leading-snug mb-3">
+                Explore<br />All<br />Events
               </span>
               <ChevronRight className="w-6 h-6 text-white" aria-hidden="true" />
             </div>

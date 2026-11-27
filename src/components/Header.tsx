@@ -3,44 +3,40 @@ import { Menu, X } from 'lucide-react';
 import { InstituteSeal } from './InstituteSeal';
 
 interface HeaderProps {
-  onOpenDonate: () => void;
+  onOpenContact: (topic?: string) => void;
+  onOpenPage: (pageId: 'about' | 'grants' | 'preservation') => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenContact, onOpenPage }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { label: 'Who We Are', href: '#about' },
-    { label: 'Programs', href: '#fieldwork' },
+    { label: 'News & Grants', href: '#dispatches' },
+    { label: 'Archaeologists', href: '#archaeologists' },
     { label: 'Events', href: '#events' },
     { label: 'Publications', href: '#publications' },
     { label: 'Contact', href: '#contact' },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200">
-      <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-8">
-        {/* Zone 1: Brand Wordmark */}
+    <header className="sticky top-0 z-40 bg-white border-b border-neutral-200 w-full">
+      <div className="w-full max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-14 h-14 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
         <a
           href="#top"
-          className="flex items-center gap-3 text-[#00447C] hover:text-[#00335E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00447C]"
+          className="flex items-center gap-2 sm:gap-3 text-[#00447C] hover:text-[#00335E] transition-colors min-w-0 shrink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00447C]"
         >
-          <InstituteSeal className="w-11 h-11 shrink-0 text-[#222222]" />
-          <span className="font-serif text-xl sm:text-[1.45rem] font-normal tracking-normal text-[#00447C] whitespace-nowrap shrink-0">
-            <span className="uppercase tracking-[0.04em] text-[1.1rem] sm:text-[1.2rem]">
-              Archaeological Institute
-            </span>{' '}
+          <InstituteSeal className="w-8 h-8 sm:w-11 sm:h-11 shrink-0 text-[#222222]" />
+          <span className="font-serif text-[15px] sm:text-[1.25rem] xl:text-[1.35rem] font-normal text-[#00447C] truncate">
+            <span className="uppercase tracking-[0.03em]">Archaeological Institute</span>{' '}
             <em className="italic">of</em>{' '}
-            <span className="uppercase tracking-[0.04em] text-[1.1rem] sm:text-[1.2rem]">
-              North America
-            </span>
+            <span className="uppercase tracking-[0.03em]">North America</span>
           </span>
         </a>
 
-        {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7 text-[15px] font-normal text-[#00447C]"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 text-[15px] font-normal text-[#00447C]"
         >
           {navItems.map((item) => (
             <a
@@ -53,14 +49,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={onOpenDonate}
-            className="hidden sm:inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4451D]"
+            onClick={() => onOpenContact('General Inquiry & Support')}
+            className="hidden sm:inline-flex items-center justify-center px-5 lg:px-6 py-2.5 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4451D]"
           >
-            Donate
+            Contact Us
           </button>
 
           <button
@@ -68,39 +63,48 @@ export const Header: React.FC<HeaderProps> = ({ onOpenDonate }) => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden w-11 h-11 flex items-center justify-center border border-neutral-300 text-[#1F1F1F] bg-white hover:bg-neutral-50 transition-colors"
+            className="lg:hidden w-10 h-10 flex items-center justify-center border border-neutral-300 text-[#1F1F1F] bg-white hover:bg-neutral-50 transition-colors shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
-          className="lg:hidden border-t border-neutral-200 bg-white px-4 py-4 space-y-1"
+          className="lg:hidden border-t border-neutral-200 bg-white px-4 py-3 space-y-1 shadow-lg"
         >
           {navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block py-3 px-2 text-sm font-normal text-[#00447C] border-b border-neutral-100 hover:text-[#C4451D]"
+              className="block py-2.5 px-2 text-sm font-normal text-[#00447C] border-b border-neutral-100 hover:text-[#C4451D]"
             >
               {item.label}
             </a>
           ))}
-          <div className="pt-3">
+          <div className="pt-2 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenDonate();
+                onOpenPage('grants');
               }}
-              className="w-full py-3 px-4 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors"
+              className="flex-1 py-2.5 px-3 text-xs font-bold tracking-wider uppercase text-[#00447C] border border-[#00447C]"
             >
-              Donate
+              Fellowships
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenContact('General Inquiry & Support');
+              }}
+              className="flex-1 py-2.5 px-3 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D]"
+            >
+              Contact Us
             </button>
           </div>
         </nav>
