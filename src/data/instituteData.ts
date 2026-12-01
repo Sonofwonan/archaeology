@@ -86,6 +86,9 @@ export interface MagazineFeature {
   title: string;
   byline: string;
   summary: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  imageCaption?: string;
   body: string[];
 }
 
@@ -174,6 +177,7 @@ export const IMAGES = {
   romanRelief: '/src/assets/images/pub_roman_relief_1795701488226.jpg',
   mayaStela: '/src/assets/images/site_maya_stela_1795740372129.jpg',
   levantTrench: '/src/assets/images/site_levant_trench_1795740371567.jpg',
+  corinnePortrait: '/src/assets/images/corinne_speaker_portrait_1796120571614.jpg',
 } as const;
 
 export const DEFAULT_SITE_DATA: SiteCMSData = {
@@ -287,6 +291,35 @@ export const DEFAULT_SITE_DATA: SiteCMSData = {
     },
   ],
   dispatches: [
+    {
+      id: 'stone-and-permanence-corinne',
+      sectionLabel: 'Society & Heritage Feature',
+      date: 'December 1, 2026',
+      region: 'Mediterranean & Monaco',
+      siteName: 'Classical Stonework & Coastal Monument Stabilization',
+      director: 'Corinne, Heritage & Structural Stonework Specialist',
+      title: 'Stone & Permanence: Corinne on Stabilizing Ancient Foundations and Modern Monuments',
+      author: 'Archaeological & Heritage Spotlight Series',
+      affiliation: 'Society & Heritage Lecture Program',
+      excerpt:
+        'Specialist Corinne examines how classical stone craftsmanship, foundation drainage, and compatible structural engineering preserve weathered Mediterranean monuments and high-spec architectural stonework.',
+      keyFindings: [
+        'Material Compatibility First: Pairing historic limestone or marble with breathable mortars and anchors matching original porosity and thermal movement',
+        'Load Path & Foundation Integrity: Tracing weight transfers across arches, plinths, and retaining walls prior to introducing discreet reinforcement',
+        'Reversibility & Visual Restraint: Supporting classical stonework quietly while preserving original tool marks and historic weathering patina',
+        'Mentoring younger practitioners on careful site execution as she transitions toward retirement following upcoming architectural commitments in Monaco',
+      ],
+      imageSrc: IMAGES.corinnePortrait,
+      imageAlt: 'Corinne in a tailored navy blazer in a sunlit Mediterranean classical limestone courtyard',
+      figureCaption: 'Heritage and structural stonework specialist Corinne in a sunlit Mediterranean limestone cloister.',
+      paragraphs: [
+        'When classical stonework or historic masonry is exposed to salt air, coastal humidity, thermal expansion, and decades of load stress, the difference between lasting preservation and gradual erosion often comes down to structural discipline. Through talks, technical workshops, and regional heritage programs, specialist Corinne examines how modern structural stabilization and classical stone craftsmanship intersect across Mediterranean and European sites.',
+        'Rather than treating historic stone as a purely decorative surface, Corinne approaches monuments, retaining structures, and architectural stonework as living load-bearing systems. Her work centers on keeping ancient and classical fabric intact while introducing discreet, compatible structural support where time, ground movement, or environmental exposure has weakened the original build.',
+        'Across southern Europe and the Mediterranean basin, centuries-old limestone, marble, and dressed stone face a familiar challenge: materials that endured for generations can deteriorate rapidly once drainage shifts, water tables rise, or surrounding ground conditions change. Her three core pillars—Material Compatibility First, Load Path & Foundation Integrity, and Reversibility & Visual Restraint—prevent overly rigid modern patches from fracturing softer historic stone.',
+        'A recurring theme in Corinne’s work is that rigorous structural standards are not confined to ancient ruins alone. Whether advising on weathered classical stonework or overseeing complex architectural hardscaping and monumental stonework such as her upcoming project work in Monaco, the underlying discipline remains thorough preparation, clear accountability, and respect for materials meant to last.'
+      ],
+      citation: 'Archaeological & Heritage Spotlight Series. "Stone & Permanence: Preserving Mediterranean Stonework, Structural Heritage, and Monumental Craft." December 2026.',
+    },
     {
       id: 'carpenter-lancaster-fellowship',
       sectionLabel: 'Press Release',
@@ -666,6 +699,30 @@ export const DEFAULT_SITE_DATA: SiteCMSData = {
         'Ceramic Function in Copper Age Iberia (2024)',
       ],
     },
+    {
+      id: 'corinne-stone-specialist',
+      name: 'Corinne',
+      eraCategory: 'Contemporary Director',
+      datesOrRole: 'Heritage & Structural Stonework Specialist · Keynote Speaker',
+      affiliation: 'Mediterranean Stone Preservation & Architectural Conservation',
+      region: 'Mediterranean Basin & Monaco',
+      landmarkProject: 'Preserving Ancient Foundations & Monumental Classical Masonry',
+      imageSrc: IMAGES.corinnePortrait,
+      imageAlt: 'Portrait of Corinne wearing a navy blazer in a Mediterranean classical limestone courtyard',
+      summary:
+        'Structural stonework specialist bridging classical Mediterranean limestone and marble preservation with high-precision architectural stabilization and upcoming monumental stonework in Monaco.',
+      historicalSignificance:
+        'Corinne treats historic monuments, arches, plinths, and retaining structures as living load-bearing systems rather than decorative facades—championed through her three preservation pillars: Material Compatibility First, Load Path & Foundation Integrity, and Reversibility & Visual Restraint.',
+      projectHistory: [
+        'Mediterranean Technical Workshops: Led training on identifying early spalling, salt crystallization, mortar loss, and subsurface moisture fatigue in coastal limestone monuments.',
+        'Classical & Historic Stabilization Advisory: Introduced discreet, reversible anchors and breathable lime mortars compatible with original stone porosity and thermal movement.',
+        'Upcoming Monaco & Transition Mentorship: Overseeing high-specification monumental stonework and architectural hardscaping in Monaco while mentoring younger practitioners prior to retirement.',
+      ],
+      keyPublications: [
+        'Stone & Permanence: Preserving Mediterranean Stonework, Structural Heritage, and Monumental Craft (2026)',
+        'Keynote: Preserving Ancient Foundations — Structural Stonework Between Past and Present',
+      ],
+    },
   ],
   historyTimeline: [
     {
@@ -787,6 +844,21 @@ export const DEFAULT_SITE_DATA: SiteCMSData = {
         'Stratigraphic findings from newly cleared insulae in Pompeii reveal intact rotary donkey mills, carbonized loaves, and living quarters revealing how enslaved and freed bakers provisioned urban neighborhoods.',
       recommendedReading: 'Marchetti, S. "Milling Economy of Regio IX." AJA (2026).',
     },
+    {
+      id: 'corinne-preserving-foundations',
+      date: 'December 18, 2026',
+      time: '6:00 PM EST',
+      type: 'Lecture',
+      title: 'Featured Talk: Preserving Ancient Foundations — Structural Stonework Between Past and Present',
+      speaker: 'Corinne',
+      speakerBio: 'Specialist in Mediterranean structural stonework stabilization, monument preservation, and architectural masonry.',
+      speakerAffiliation: 'Archaeological & Heritage Spotlight Series',
+      location: 'Society Auditorium & Livestream, Boston / Monaco Correspondence',
+      cityLabel: 'Boston / Livestream',
+      abstract:
+        'Exploring how lessons from classical limestone and marble construction inform today’s high-precision stabilization work—covering reading early stone stress, water management, material compatibility, and disciplined site execution.',
+      recommendedReading: 'Stone & Permanence: Preserving Mediterranean Stonework, Structural Heritage, and Monumental Craft (2026).',
+    },
   ],
   magazineIssue: {
     issueTitle: 'November / December 2026 — Volume 79, Number 6',
@@ -794,8 +866,27 @@ export const DEFAULT_SITE_DATA: SiteCMSData = {
       'Published continuously for more than 75 years, Archaeology Magazine brings verified field research from excavation trenches across every continent directly to curious readers.',
     coverImageSrc: IMAGES.andeanMasonry,
     coverSummary:
-      'Royal tomb artisans of Deir el-Medina, Central European medieval burial bioarchaeology, visual humor on sixth-century Greek pottery, and a newly unearthed Arabian incense-route hoard.',
+      'Stone & Permanence spotlighting specialist Corinne on Mediterranean stonework, plus royal tomb artisans of Deir el-Medina, Central European bioarchaeology, and Arabian incense-route discoveries.',
     features: [
+      {
+        id: 'mag-stone-and-permanence',
+        department: 'Society & Heritage Feature',
+        pageRange: 'pp. 16–23',
+        title: 'Stone & Permanence: Stabilizing Ancient Foundations and Modern Monuments',
+        byline: 'Spotlight Feature · Preserving Mediterranean Stonework & Monumental Craft',
+        summary:
+          'How specialist Corinne bridges classical limestone and marble conservation with load-path structural engineering across Mediterranean heritage sites and Monaco architectural work.',
+        imageSrc: IMAGES.corinnePortrait,
+        imageAlt: 'Corinne in tailored speaker attire standing in front of sunlit classical Mediterranean limestone arches',
+        imageCaption: 'Speaker & Specialist Spotlight: Corinne — Preserving Mediterranean stonework, structural heritage, and monumental craft.',
+        body: [
+          'When classical stonework or historic masonry is exposed to salt air, coastal humidity, thermal expansion, and decades of load stress, the difference between lasting preservation and gradual erosion often comes down to structural discipline. Specialist Corinne examines how modern structural stabilization and classical stone craftsmanship intersect across Mediterranean and European sites.',
+          'Rather than treating historic stone as a purely decorative surface, Corinne approaches monuments, retaining structures, and architectural stonework as living load-bearing systems. Her work centers on keeping ancient and classical fabric intact while introducing discreet, compatible structural support where time, ground movement, or environmental exposure has weakened the original build.',
+          'Three Core Pillars of Responsible Preservation: (1) Material Compatibility First—pairing historic limestone or marble with breathable mortars and anchors that match original porosity and thermal expansion; (2) Load Path & Foundation Integrity—tracing how weight transfers through arches, plinths, and retaining walls before reinforcement; and (3) Reversibility & Visual Restraint—supporting monuments quietly without erasing tool marks or weathering patina.',
+          'Session Highlights from her keynote "Preserving Ancient Foundations": Reading early warning signs of spalling, salt crystallization, and subtle settlement; managing subsurface runoff and water tables as primary drivers of structural fatigue; and coordinating specialist trades with disciplined site sequencing.',
+          'Field Notes & Reader Q&A: Whether advising on weathered ruins or overseeing monumental architectural hardscaping in Monaco prior to her transition toward retirement, Corinne notes that stone longevity depends on controlled foundation drainage, even load distribution, and avoiding rigid impermeable patches that force softer original stone to fracture.'
+        ],
+      },
       {
         id: 'mag-deir-el-medina',
         department: 'Cover Story',

@@ -135,7 +135,7 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
                 src={sanitizeImageUrl(article.imageSrc, IMAGES.heroForum)}
                 alt={article.imageAlt}
                 fallbackTitle={article.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
             <figcaption className="text-xs font-serif italic text-neutral-600 mt-2">
@@ -301,6 +301,24 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
                 <p className="text-sm font-bold text-neutral-800 leading-relaxed">
                   {activeFeature.summary}
                 </p>
+
+                {activeFeature.imageSrc && (
+                  <figure>
+                    <div className="aspect-[4/3] max-w-lg overflow-hidden border border-neutral-200 bg-neutral-100">
+                      <ResilientImage
+                        src={sanitizeImageUrl(activeFeature.imageSrc, IMAGES.andeanMasonry)}
+                        alt={activeFeature.imageAlt || activeFeature.title}
+                        fallbackTitle={activeFeature.title}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                    {activeFeature.imageCaption && (
+                      <figcaption className="text-xs font-serif italic text-neutral-600 mt-2">
+                        {activeFeature.imageCaption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
 
                 <div className="space-y-3.5 text-[15px] leading-[1.75] text-[#262626]">
                   {activeFeature.body.map((p, idx) => (
@@ -655,12 +673,12 @@ export const InteractiveModals: React.FC<InteractiveModalsProps> = ({
           </div>
 
           <figure>
-            <div className="aspect-[16/9] overflow-hidden border border-neutral-200 bg-neutral-100">
+            <div className="aspect-[16/10] overflow-hidden border border-neutral-200 bg-neutral-100">
               <ResilientImage
                 src={sanitizeImageUrl(person.imageSrc, IMAGES.heroForum)}
                 alt={person.imageAlt}
                 fallbackTitle={person.name}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-top"
               />
             </div>
             <figcaption className="text-xs font-serif italic text-neutral-600 mt-2">

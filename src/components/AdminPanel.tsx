@@ -1114,6 +1114,44 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       }}
                       className="w-full px-3 py-1.5 text-xs border border-neutral-300 bg-white"
                     />
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        placeholder="Optional feature photo URL"
+                        value={feat.imageSrc || ''}
+                        onChange={(e) => {
+                          const features = [...draft.magazineIssue.features];
+                          features[idx] = {
+                            ...feat,
+                            imageSrc: sanitizeImageUrl(e.target.value, feat.imageSrc || ''),
+                          };
+                          setDraft({
+                            ...draft,
+                            magazineIssue: { ...draft.magazineIssue, features },
+                          });
+                        }}
+                        className="flex-1 px-2.5 py-1.5 text-xs border border-neutral-300 bg-white"
+                      />
+                      <label className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold bg-[#00447C] text-white cursor-pointer">
+                        <Upload className="w-3 h-3" aria-hidden="true" />
+                        <span>Upload</span>
+                        <input
+                          type="file"
+                          accept="image/jpeg,image/png,image/webp"
+                          className="hidden"
+                          onChange={(e) =>
+                            handleImageUpload(e.target.files?.[0], (url) => {
+                              const features = [...draft.magazineIssue.features];
+                              features[idx] = { ...feat, imageSrc: url };
+                              setDraft({
+                                ...draft,
+                                magazineIssue: { ...draft.magazineIssue, features },
+                              });
+                            })
+                          }
+                        />
+                      </label>
+                    </div>
                   </div>
                 ))}
               </div>

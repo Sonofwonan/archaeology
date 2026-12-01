@@ -113,7 +113,7 @@ export const ArchaeologistsSection: React.FC<ArchaeologistsSectionProps> = ({
                     src={sanitizeImageUrl(person.imageSrc)}
                     alt={person.imageAlt}
                     fallbackTitle={person.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                   <div
                     aria-hidden="true"
