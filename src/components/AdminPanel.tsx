@@ -507,6 +507,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     />
                   </div>
 
+                  <div>
+                    <label className="block text-xs font-bold text-neutral-600 mb-1">
+                      Redirect URL (optional — https://... redirects directly without notice; leave blank for on-site page)
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://www.archaeological.org/..."
+                      value={item.externalUrl || ''}
+                      onChange={(e) => {
+                        const updated = [...draft.spotlights];
+                        updated[idx] = {
+                          ...item,
+                          externalUrl: e.target.value.trim() ? e.target.value : undefined,
+                        };
+                        setDraft({ ...draft, spotlights: updated });
+                      }}
+                      className="w-full px-3 py-2 text-xs border border-neutral-300"
+                    />
+                  </div>
+
                   <div className="space-y-2">
                     <label className="block text-xs font-bold text-neutral-600">
                       Image URL or Upload Replacement Photo
@@ -709,6 +729,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                         setDraft({ ...draft, archaeologists: updated });
                       }}
                       className="w-full px-3 py-2 text-xs border border-neutral-300"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-bold text-neutral-600 mb-1">
+                      Redirect URL (optional — leave blank to open full on-site biography dossier)
+                    </label>
+                    <input
+                      type="url"
+                      placeholder="https://www.archaeological.org/..."
+                      value={person.externalUrl || ''}
+                      onChange={(e) => {
+                        const updated = [...draft.archaeologists];
+                        updated[idx] = {
+                          ...person,
+                          externalUrl: e.target.value.trim() ? e.target.value : undefined,
+                        };
+                        setDraft({ ...draft, archaeologists: updated });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-neutral-300"
                     />
                   </div>
 
@@ -921,6 +961,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     }}
                     className="w-full px-3 py-2 text-xs border border-neutral-300"
                   />
+                  <input
+                    type="url"
+                    placeholder="Redirect URL (optional — https://www.archaeological.org/...)"
+                    value={art.externalUrl || ''}
+                    onChange={(e) => {
+                      const updated = [...draft.dispatches];
+                      updated[idx] = {
+                        ...art,
+                        externalUrl: e.target.value.trim() ? e.target.value : undefined,
+                      };
+                      setDraft({ ...draft, dispatches: updated });
+                    }}
+                    className="w-full px-3 py-1.5 text-xs border border-neutral-300"
+                  />
                   <div className="flex flex-wrap gap-2">
                     <input
                       type="text"
@@ -1114,6 +1168,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                       }}
                       className="w-full px-3 py-1.5 text-xs border border-neutral-300 bg-white"
                     />
+                    <input
+                      type="url"
+                      placeholder="Redirect URL (optional — https://archaeology.org/...)"
+                      value={feat.externalUrl || ''}
+                      onChange={(e) => {
+                        const features = [...draft.magazineIssue.features];
+                        features[idx] = {
+                          ...feat,
+                          externalUrl: e.target.value.trim() ? e.target.value : undefined,
+                        };
+                        setDraft({
+                          ...draft,
+                          magazineIssue: { ...draft.magazineIssue, features },
+                        });
+                      }}
+                      className="w-full px-3 py-1.5 text-xs border border-neutral-300 bg-white"
+                    />
                     <div className="flex gap-2">
                       <input
                         type="text"
@@ -1297,6 +1368,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     }}
                     className="w-full px-3 py-1.5 text-xs border border-neutral-300"
                   />
+                  <input
+                    type="url"
+                    placeholder="Redirect URL (optional — https://www.archaeological.org/event/...)"
+                    value={ev.externalUrl || ''}
+                    onChange={(e) => {
+                      const events = [...draft.events];
+                      events[idx] = {
+                        ...ev,
+                        externalUrl: e.target.value.trim() ? e.target.value : undefined,
+                      };
+                      setDraft({ ...draft, events });
+                    }}
+                    className="w-full px-3 py-1.5 text-xs border border-neutral-300"
+                  />
                 </div>
               ))}
             </div>
@@ -1450,6 +1535,20 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                     onChange={(e) => {
                       const actionCards = [...draft.actionCards];
                       actionCards[idx] = { ...card, description: e.target.value };
+                      setDraft({ ...draft, actionCards });
+                    }}
+                    className="w-full px-3 py-1.5 text-xs border border-neutral-300"
+                  />
+                  <input
+                    type="url"
+                    placeholder="Redirect URL (optional — https://www.archaeological.org/...)"
+                    value={card.externalUrl || ''}
+                    onChange={(e) => {
+                      const actionCards = [...draft.actionCards];
+                      actionCards[idx] = {
+                        ...card,
+                        externalUrl: e.target.value.trim() ? e.target.value : undefined,
+                      };
                       setDraft({ ...draft, actionCards });
                     }}
                     className="w-full px-3 py-1.5 text-xs border border-neutral-300"

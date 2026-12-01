@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { UpcomingEvent, IMAGES } from '../data/instituteData';
 import { ResilientImage } from './ResilientImage';
+import { sanitizeExternalUrl } from '../lib/supabaseClient';
 
 interface EventsSectionProps {
   events: UpcomingEvent[];
   onSelectEvent: (event: UpcomingEvent) => void;
-  onOpenAllEvents: () => void;
 }
 
 type EventFilter = 'All' | 'Lecture' | 'Zoom Lecture' | 'Screening' | 'Symposium';
@@ -14,13 +14,12 @@ type EventFilter = 'All' | 'Lecture' | 'Zoom Lecture' | 'Screening' | 'Symposium
 export const EventsSection: React.FC<EventsSectionProps> = ({
   events,
   onSelectEvent,
-  onOpenAllEvents,
 }) => {
   const [filter, setFilter] = useState<EventFilter>('All');
 
   const filteredEvents =
     filter === 'All'
-      ? events
+      ? events.slice(0, 5)
       : events.filter((ev) => ev.type === filter);
 
   const filterTabs: { value: EventFilter; label: string }[] = [
@@ -72,59 +71,100 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
-          {filteredEvents.map((event) => (
-            <article
-              key={event.id}
-              className="flex flex-col bg-white border border-[#C4451D]"
-            >
-              <div className="bg-[#C4451D] text-white px-3 py-2.5 text-center">
-                <time className="text-xs sm:text-sm font-normal tracking-wide">
-                  {event.date}
-                </time>
-              </div>
+          {filteredEvents.map((event) => {
+            const externalHref = sanitizeExternalUrl(event.externalUrl);
 
-              <div className="p-4 flex-1 flex flex-col justify-between">
-                <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#00447C] mb-1.5">
-                    {event.type} · {event.time}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectEvent(event)}
-                    className="text-left group focus-visible:outline-2 focus-visible:outline-[#00447C]"
-                  >
-                    <h3 className="text-[14px] font-bold text-[#1A1A1A] leading-snug group-hover:text-[#00447C] transition-colors">
-                      {event.title}
-                    </h3>
-                  </button>
-                  <p className="text-xs text-neutral-600 mt-2">
-                    {event.speaker}
-                  </p>
+            return (
+              <article
+                key={event.id}
+                className="flex flex-col bg-white border border-[#C4451D]"
+              >
+                <div className="bg-[#C4451D] text-white px-3 py-2.5 text-center">
+                  <time className="text-xs sm:text-sm font-normal tracking-wide">
+                    {event.date}
+                  </time>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => onSelectEvent(event)}
-                    className="text-xs font-normal text-[#C4451D] hover:underline underline-offset-4 text-left truncate"
-                  >
-                    {event.cityLabel}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onSelectEvent(event)}
-                    className="text-xs font-bold text-[#00447C] hover:underline whitespace-nowrap shrink-0"
-                  >
-                    Details →
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
+                <div className="p-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#00447C] mb-1.5">
+                      {event.type} · {event.time}
+                    </p>
+                    {externalHref ? (
+                      <a
+                        href={externalHref}
+                        target="_top"
+                        rel="noopener noreferrer"
+                        className="block text-left group focus-visible:outline-2 focus-visible:outline-[#00447C]"
+                      >
+                        <h3 className="text-[14px] font-bold text-[#1A1A1A] leading-snug group-hover:text-[#00447C] transition-colors">
+                          {event.title}
+                        </h3>
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => onSelectEvent(event)}
+                        className="text-left group focus-visible:outline-2 focus-visible:outline-[#00447C]"
+                      >
+                        <h3 className="text-[14px] font-bold text-[#1A1A1A] leading-snug group-hover:text-[#00447C] transition-colors">
+                          {event.title}
+                        </h3>
+                      </button>
+                    )}
+                    <p className="text-xs text-neutral-600 mt-2">
+                      {event.speaker}
+                    </p>
+                  </div>
 
-          <button
-            type="button"
-            onClick={onOpenAllEvents}
+                  <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center justify-between gap-2">
+                    {externalHref ? (
+                      <>
+                        <a
+                          href={externalHref}
+                          target="_top"
+                          rel="noopener noreferrer"
+                          className="text-xs font-normal text-[#C4451D] hover:underline underline-offset-4 text-left truncate"
+                        >
+                          {event.cityLabel}
+                        </a>
+                        <a
+                          href={externalHref}
+                          target="_top"
+                          rel="noopener noreferrer"
+                          className="text-xs font-bold text-[#00447C] hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Details →
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => onSelectEvent(event)}
+                          className="text-xs font-normal text-[#C4451D] hover:underline underline-offset-4 text-left truncate"
+                        >
+                          {event.cityLabel}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onSelectEvent(event)}
+                          className="text-xs font-bold text-[#00447C] hover:underline whitespace-nowrap shrink-0"
+                        >
+                          Details →
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+
+          <a
+            href="https://www.archaeological.org/events/"
+            target="_top"
+            rel="noopener noreferrer"
             className="relative overflow-hidden min-h-[180px] sm:min-h-[240px] flex flex-col items-center justify-center p-5 text-center bg-[#00447C] text-white group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00447C]"
           >
             <div className="absolute inset-0">
@@ -146,7 +186,7 @@ export const EventsSection: React.FC<EventsSectionProps> = ({
               </span>
               <ChevronRight className="w-6 h-6 text-white" aria-hidden="true" />
             </div>
-          </button>
+          </a>
         </div>
       </div>
     </section>

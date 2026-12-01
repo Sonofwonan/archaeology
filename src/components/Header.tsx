@@ -4,19 +4,24 @@ import { InstituteSeal } from './InstituteSeal';
 
 interface HeaderProps {
   onOpenContact: (topic?: string) => void;
-  onOpenPage: (pageId: 'about' | 'grants' | 'preservation') => void;
+  onOpenMagazine: () => void;
+  onNavigateHomeSection: (anchorId?: string) => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenContact, onOpenPage }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onOpenContact,
+  onOpenMagazine,
+  onNavigateHomeSection,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Who We Are', href: '#about' },
-    { label: 'News & Grants', href: '#dispatches' },
-    { label: 'Archaeologists', href: '#archaeologists' },
-    { label: 'Events', href: '#events' },
-    { label: 'Publications', href: '#publications' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Who We Are', href: '#about', anchorId: 'about' },
+    { label: 'News & Grants', href: '#dispatches', anchorId: 'dispatches' },
+    { label: 'Archaeologists', href: '#archaeologists', anchorId: 'archaeologists' },
+    { label: 'Events', href: '#events', anchorId: 'events' },
+    { label: 'Publications', href: '#publications', anchorId: 'publications' },
+    { label: 'Contact', href: '#contact', anchorId: 'contact' },
   ];
 
   return (
@@ -24,6 +29,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact, onOpenPage }) => 
       <div className="w-full max-w-[1680px] mx-auto px-3 sm:px-6 lg:px-10 xl:px-14 h-14 sm:h-[72px] flex items-center justify-between gap-3 sm:gap-8">
         <a
           href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateHomeSection('top');
+          }}
           className="flex items-center gap-2 sm:gap-3 text-[#00447C] hover:text-[#00335E] transition-colors min-w-0 shrink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00447C]"
         >
           <InstituteSeal className="w-8 h-8 sm:w-11 sm:h-11 shrink-0 text-[#222222]" />
@@ -42,6 +51,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact, onOpenPage }) => 
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateHomeSection(item.anchorId);
+              }}
               className="whitespace-nowrap shrink-0 py-1 hover:text-[#C4451D] hover:underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00447C]"
             >
               {item.label}
@@ -79,7 +92,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact, onOpenPage }) => 
             <a
               key={item.href}
               href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                onNavigateHomeSection(item.anchorId);
+              }}
               className="block py-2.5 px-2 text-sm font-normal text-[#00447C] border-b border-neutral-100 hover:text-[#C4451D]"
             >
               {item.label}
@@ -90,11 +107,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenContact, onOpenPage }) => 
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenPage('grants');
+                onOpenMagazine();
               }}
               className="flex-1 py-2.5 px-3 text-xs font-bold tracking-wider uppercase text-[#00447C] border border-[#00447C]"
             >
-              Fellowships
+              Magazine Issue
             </button>
             <button
               type="button"

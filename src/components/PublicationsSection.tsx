@@ -1,23 +1,28 @@
 import React from 'react';
 import { IMAGES, SiteCMSData } from '../data/instituteData';
 import { ResilientImage } from './ResilientImage';
-import { sanitizeImageUrl } from '../lib/supabaseClient';
+import { sanitizeExternalUrl, sanitizeImageUrl } from '../lib/supabaseClient';
 
 interface PublicationsSectionProps {
   magazineIssue: SiteCMSData['magazineIssue'];
   journalCard: SiteCMSData['journalCard'];
+  preservationUrl?: string;
   onOpenMagazine: () => void;
-  onOpenArchive: (defaultPublication?: 'Archaeology Magazine' | 'American Journal of Archaeology') => void;
   onOpenPreservation: () => void;
 }
 
 export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
   magazineIssue,
   journalCard,
+  preservationUrl,
   onOpenMagazine,
-  onOpenArchive,
   onOpenPreservation,
 }) => {
+  const journalHref = sanitizeExternalUrl(journalCard.externalUrl) || 'https://www.ajaonline.org/';
+  const preservationHref =
+    sanitizeExternalUrl(preservationUrl) ||
+    'https://www.archaeological.org/programs/public/site-preservation/';
+
   return (
     <section
       id="publications"
@@ -63,13 +68,14 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
                 >
                   Explore the Magazine
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenArchive('Archaeology Magazine')}
+                <a
+                  href="https://www.archaeological.org/archaeology-archive/"
+                  target="_top"
+                  rel="noopener noreferrer"
                   className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Search the Archive
-                </button>
+                </a>
               </div>
             </div>
           </article>
@@ -105,20 +111,32 @@ export const PublicationsSection: React.FC<PublicationsSectionProps> = ({
               </div>
 
               <div className="pt-5 sm:pt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => onOpenArchive('American Journal of Archaeology')}
+                <a
+                  href={journalHref}
+                  target="_top"
+                  rel="noopener noreferrer"
                   className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#00447C] hover:bg-[#00335E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Explore the Journal
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenPreservation}
-                  className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  Preservation &amp; Support
-                </button>
+                </a>
+                {preservationHref ? (
+                  <a
+                    href={preservationHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    Preservation &amp; Support
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onOpenPreservation}
+                    className="px-4 sm:px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    Preservation &amp; Support
+                  </button>
+                )}
               </div>
             </div>
           </article>

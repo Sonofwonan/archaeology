@@ -1,28 +1,28 @@
 import React, { useState } from 'react';
-import { ContactInfo } from '../data/instituteData';
+import { SiteCMSData } from '../data/instituteData';
+import { sanitizeExternalUrl } from '../lib/supabaseClient';
 import { InstituteSeal } from './InstituteSeal';
 
 interface TrustAndFooterProps {
-  contact: ContactInfo;
+  siteData: SiteCMSData;
   onOpenPage: (pageId: 'about' | 'grants' | 'preservation' | 'financials' | 'ethics') => void;
-  onOpenArchive: (pub?: 'Archaeology Magazine' | 'American Journal of Archaeology') => void;
+  onOpenArticle: (articleId: string) => void;
   onOpenMagazine: () => void;
   onOpenDispatches: () => void;
-  onOpenAllEvents: () => void;
-  onOpenFieldSchool: () => void;
+  onOpenHistoryPage: () => void;
   onOpenContact: (topic?: string) => void;
 }
 
 export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
-  contact,
+  siteData,
   onOpenPage,
-  onOpenArchive,
+  onOpenArticle,
   onOpenMagazine,
   onOpenDispatches,
-  onOpenAllEvents,
-  onOpenFieldSchool,
+  onOpenHistoryPage,
   onOpenContact,
 }) => {
+  const { contact, pages, fieldSchool, journalCard } = siteData;
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
   const [contactTopic, setContactTopic] = useState('General & Press Inquiries');
@@ -32,6 +32,13 @@ export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
   const safePhoneHref = contact.phoneHref.startsWith('tel:')
     ? contact.phoneHref
     : `tel:${contact.phoneDisplay.replace(/[^0-9+]/g, '')}`;
+
+  const aboutHref = sanitizeExternalUrl(pages.about?.externalUrl);
+  const grantsHref = sanitizeExternalUrl(pages.grants?.externalUrl);
+  const preservationHref = sanitizeExternalUrl(pages.preservation?.externalUrl);
+  const ethicsHref = sanitizeExternalUrl(pages.ethics?.externalUrl);
+  const ajaHref = sanitizeExternalUrl(journalCard.externalUrl) || 'https://www.ajaonline.org/';
+  const afobHref = sanitizeExternalUrl(fieldSchool.externalUrl) || 'https://www.archaeological.org/programs/professionals/fieldwork/afob/';
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,13 +94,24 @@ export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
               </dl>
 
               <div className="pt-2 flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-wider">
-                <button
-                  type="button"
-                  onClick={() => onOpenPage('ethics')}
-                  className="text-[#00447C] hover:underline underline-offset-4"
-                >
-                  Code of Ethics &amp; Provenance
-                </button>
+                {ethicsHref ? (
+                  <a
+                    href={ethicsHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="text-[#00447C] hover:underline underline-offset-4"
+                  >
+                    Code of Ethics &amp; Provenance
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenPage('ethics')}
+                    className="text-[#00447C] hover:underline underline-offset-4"
+                  >
+                    Code of Ethics &amp; Provenance
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => onOpenPage('financials')}
@@ -208,7 +226,7 @@ export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
         </div>
       </section>
 
-      {/* Compact, Fully-Activated Institutional Footer */}
+      {/* Compact Institutional Footer with Direct Verified Redirects & Dedicated Full Pages */}
       <footer className="bg-[#00315B] text-neutral-200 w-full">
         <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 py-8 sm:py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 pb-6 sm:pb-8 border-b border-white/15">
@@ -236,19 +254,29 @@ export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
               </p>
             </div>
 
-            {/* Compact 2-col on mobile / 3-col on desktop: every link opens a detailed modal view */}
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-6 text-xs sm:text-sm">
               <div className="space-y-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                   Institute &amp; Fieldwork
                 </p>
-                <button
-                  type="button"
-                  onClick={() => onOpenPage('about')}
-                  className="block text-left hover:text-white hover:underline underline-offset-4"
-                >
-                  Who We Are
-                </button>
+                {aboutHref ? (
+                  <a
+                    href={aboutHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="block text-left hover:text-white hover:underline underline-offset-4"
+                  >
+                    Who We Are
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenPage('about')}
+                    className="block text-left hover:text-white hover:underline underline-offset-4"
+                  >
+                    Who We Are
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={onOpenDispatches}
@@ -256,26 +284,46 @@ export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
                 >
                   News &amp; Field Reports
                 </button>
+                {grantsHref && (
+                  <a
+                    href={grantsHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="block text-left hover:text-white hover:underline underline-offset-4"
+                  >
+                    Fellowships &amp; Grants
+                  </a>
+                )}
+                {preservationHref && (
+                  <a
+                    href={preservationHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="block text-left hover:text-white hover:underline underline-offset-4"
+                  >
+                    Site Preservation
+                  </a>
+                )}
                 <button
                   type="button"
-                  onClick={() => onOpenPage('grants')}
+                  onClick={onOpenHistoryPage}
                   className="block text-left hover:text-white hover:underline underline-offset-4"
                 >
-                  Fellowships &amp; Grants
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenPage('preservation')}
-                  className="block text-left hover:text-white hover:underline underline-offset-4"
-                >
-                  Site Preservation
+                  History &amp; Timeline (1884–2026)
                 </button>
               </div>
 
               <div className="space-y-2">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
-                  Publications &amp; Study
+                  Publications &amp; Features
                 </p>
+                <button
+                  type="button"
+                  onClick={() => onOpenArticle('stone-and-permanence-corinne')}
+                  className="block text-left font-bold text-[#F7B79E] hover:text-white hover:underline underline-offset-4"
+                >
+                  Corinne: Stone &amp; Permanence
+                </button>
                 <button
                   type="button"
                   onClick={onOpenMagazine}
@@ -283,47 +331,62 @@ export const TrustAndFooter: React.FC<TrustAndFooterProps> = ({
                 >
                   Archaeology Magazine
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenArchive('American Journal of Archaeology')}
+                <a
+                  href={ajaHref}
+                  target="_top"
+                  rel="noopener noreferrer"
                   className="block text-left hover:text-white hover:underline underline-offset-4"
                 >
                   American Journal (AJA)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenArchive()}
+                </a>
+                <a
+                  href="https://www.archaeological.org/archaeology-archive/"
+                  target="_top"
+                  rel="noopener noreferrer"
                   className="block text-left hover:text-white hover:underline underline-offset-4"
                 >
                   Search Full Archive
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenFieldSchool}
+                </a>
+                <a
+                  href={afobHref}
+                  target="_top"
+                  rel="noopener noreferrer"
                   className="block text-left hover:text-white hover:underline underline-offset-4"
                 >
-                  Field Schools (2027)
-                </button>
+                  Fieldwork Bulletin (AFOB)
+                </a>
               </div>
 
               <div className="col-span-2 sm:col-span-1 space-y-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-neutral-300 mb-1.5">
                   Events &amp; Governance
                 </p>
-                <button
-                  type="button"
-                  onClick={onOpenAllEvents}
+                <a
+                  href="https://www.archaeological.org/events/"
+                  target="_top"
+                  rel="noopener noreferrer"
                   className="block text-left hover:text-white hover:underline underline-offset-4"
                 >
                   Lecture Calendar
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenPage('ethics')}
-                  className="block text-left hover:text-white hover:underline underline-offset-4"
-                >
-                  Ethics &amp; NAGPRA Policy
-                </button>
+                </a>
+                {ethicsHref ? (
+                  <a
+                    href={ethicsHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="block text-left hover:text-white hover:underline underline-offset-4"
+                  >
+                    Ethics &amp; Governance Policies
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenPage('ethics')}
+                    className="block text-left hover:text-white hover:underline underline-offset-4"
+                  >
+                    Ethics &amp; Governance Policies
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => onOpenPage('financials')}

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Search } from 'lucide-react';
 import { ContactInfo, SpotlightItem } from '../data/instituteData';
 import { ResilientImage } from './ResilientImage';
-import { sanitizeImageUrl } from '../lib/supabaseClient';
+import { sanitizeExternalUrl, sanitizeImageUrl } from '../lib/supabaseClient';
 
 interface HeroSpotlightProps {
   spotlights: SpotlightItem[];
@@ -27,6 +27,7 @@ export const HeroSpotlight: React.FC<HeroSpotlightProps> = ({
 
   const active: SpotlightItem =
     spotlights.find((item) => item.id === activeId) || spotlights[0];
+  const activeExternalUrl = sanitizeExternalUrl(active.externalUrl);
 
   const handleQuickSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,7 +90,7 @@ export const HeroSpotlight: React.FC<HeroSpotlightProps> = ({
             src={sanitizeImageUrl(active.imageSrc)}
             alt={active.imageAlt}
             fallbackTitle={active.headline}
-            className="w-full h-full object-cover object-center transition-opacity duration-300"
+            className="w-full h-full object-cover object-[50%_20%] transition-opacity duration-300"
           />
           <div
             aria-hidden="true"
@@ -106,13 +107,24 @@ export const HeroSpotlight: React.FC<HeroSpotlightProps> = ({
               {active.summary}
             </p>
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-              <button
-                type="button"
-                onClick={() => onOpenArticle(active.articleId)}
-                className="inline-flex items-center justify-center px-5 sm:px-7 py-2.5 sm:py-3 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {active.ctaLabel}
-              </button>
+              {activeExternalUrl ? (
+                <a
+                  href={activeExternalUrl}
+                  target="_top"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-5 sm:px-7 py-2.5 sm:py-3 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {active.ctaLabel}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onOpenArticle(active.articleId)}
+                  className="inline-flex items-center justify-center px-5 sm:px-7 py-2.5 sm:py-3 text-xs font-bold tracking-wider uppercase text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {active.ctaLabel}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => onOpenContact(active.headline)}

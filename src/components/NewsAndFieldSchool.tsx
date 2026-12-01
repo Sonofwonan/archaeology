@@ -1,14 +1,22 @@
 import React from 'react';
-import { ContactInfo, DispatchArticle, FieldSchoolInfo, IMAGES } from '../data/instituteData';
+import {
+  ContactInfo,
+  DispatchArticle,
+  FieldSchoolInfo,
+  IMAGES,
+  SiteCMSData,
+} from '../data/instituteData';
 import { ResilientImage } from './ResilientImage';
-import { sanitizeImageUrl } from '../lib/supabaseClient';
+import { sanitizeExternalUrl, sanitizeImageUrl } from '../lib/supabaseClient';
 
 interface NewsAndFieldSchoolProps {
   dispatches: DispatchArticle[];
   fieldSchool: FieldSchoolInfo;
+  pages: SiteCMSData['pages'];
   contact: ContactInfo;
   instituteSummary: string;
   onOpenArticle: (articleId: string) => void;
+  onOpenAllDispatches: () => void;
   onOpenFieldSchool: () => void;
   onOpenPage: (pageId: 'about' | 'grants' | 'preservation' | 'ethics' | 'financials') => void;
   onOpenContact: (topic?: string) => void;
@@ -17,14 +25,27 @@ interface NewsAndFieldSchoolProps {
 export const NewsAndFieldSchool: React.FC<NewsAndFieldSchoolProps> = ({
   dispatches,
   fieldSchool,
+  pages,
   contact,
   instituteSummary,
   onOpenArticle,
+  onOpenAllDispatches,
   onOpenFieldSchool,
   onOpenPage,
   onOpenContact,
 }) => {
   const featuredNews = dispatches.slice(0, 5);
+  const fieldSchoolHref = sanitizeExternalUrl(fieldSchool.externalUrl);
+
+  const policyLinks: {
+    id: 'about' | 'grants' | 'ethics' | 'financials';
+    label: string;
+  }[] = [
+    { id: 'about', label: 'Who We Are & 1884 Charter History →' },
+    { id: 'grants', label: '2026–2027 Fellowship & Grant Directory →' },
+    { id: 'ethics', label: '1970 UNESCO & Governance Policies →' },
+    { id: 'financials', label: 'Audited Annual Financial Report →' },
+  ];
 
   return (
     <section
@@ -39,13 +60,13 @@ export const NewsAndFieldSchool: React.FC<NewsAndFieldSchoolProps> = ({
               <div className="absolute inset-0">
                 <ResilientImage
                   src={sanitizeImageUrl(featuredNews[0]?.imageSrc || IMAGES.artifactConservation)}
-                  alt="Archaeologist examining decorated pottery sherd"
+                  alt={featuredNews[0]?.imageAlt || 'Archaeologist examining decorated pottery sherd'}
                   fallbackTitle="Latest News"
-                  className="w-full h-full object-cover object-center"
+                  className="w-full h-full object-cover object-top"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[#1B1815]/82"
+                  className="absolute inset-0 bg-[#1B1815]/84"
                 />
               </div>
 
@@ -57,13 +78,10 @@ export const NewsAndFieldSchool: React.FC<NewsAndFieldSchoolProps> = ({
                   </h2>
 
                   <ul className="space-y-3.5 divide-y divide-white/15">
-                    {featuredNews.map((item, idx) => (
-                      <li key={item.id} className={idx > 0 ? 'pt-3.5' : ''}>
-                        <button
-                          type="button"
-                          onClick={() => onOpenArticle(item.id)}
-                          className="text-left group focus-visible:outline-2 focus-visible:outline-white w-full"
-                        >
+                    {featuredNews.map((item, idx) => {
+                      const externalHref = sanitizeExternalUrl(item.externalUrl);
+                      const innerContent = (
+                        <>
                           <span className="block text-[11px] uppercase tracking-wider text-[#F4C4AE] mb-0.5">
                             {item.sectionLabel} · {item.date} · {item.region}
                           </span>
@@ -73,23 +91,53 @@ export const NewsAndFieldSchool: React.FC<NewsAndFieldSchoolProps> = ({
                           <span className="block text-xs text-neutral-300 mt-1 line-clamp-2">
                             {item.excerpt}
                           </span>
-                        </button>
-                      </li>
-                    ))}
+                        </>
+                      );
+
+                      return (
+                        <li key={item.id} className={idx > 0 ? 'pt-3.5' : ''}>
+                          {externalHref ? (
+                            <a
+                              href={externalHref}
+                              target="_top"
+                              rel="noopener noreferrer"
+                              className="block text-left group focus-visible:outline-2 focus-visible:outline-white w-full"
+                            >
+                              {innerContent}
+                            </a>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => onOpenArticle(item.id)}
+                              className="text-left group focus-visible:outline-2 focus-visible:outline-white w-full"
+                            >
+                              {innerContent}
+                            </button>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
 
-                {featuredNews[0] && (
-                  <div className="pt-6">
+                <div className="pt-6 flex flex-wrap gap-2.5">
+                  {featuredNews[0] && (
                     <button
                       type="button"
                       onClick={() => onOpenArticle(featuredNews[0].id)}
-                      className="inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#00447C] hover:bg-[#00335E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#C4451D] hover:bg-[#A63815] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
-                      Read Full Reports
+                      Read Corinne Feature
                     </button>
-                  </div>
-                )}
+                  )}
+                  <button
+                    type="button"
+                    onClick={onOpenAllDispatches}
+                    className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-[#00447C] hover:bg-[#00335E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    All Reports
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -108,34 +156,32 @@ export const NewsAndFieldSchool: React.FC<NewsAndFieldSchoolProps> = ({
                   Institutional Briefings &amp; Policies
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 text-sm">
-                  <button
-                    type="button"
-                    onClick={() => onOpenPage('about')}
-                    className="text-left text-[#00447C] hover:underline underline-offset-4 font-bold"
-                  >
-                    Who We Are &amp; 1884 Charter History →
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenPage('grants')}
-                    className="text-left text-[#00447C] hover:underline underline-offset-4 font-bold"
-                  >
-                    2026–2027 Fellowship &amp; Grant Directory →
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenPage('ethics')}
-                    className="text-left text-[#00447C] hover:underline underline-offset-4 font-bold"
-                  >
-                    1970 UNESCO &amp; NAGPRA Ethics Policy →
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenPage('financials')}
-                    className="text-left text-[#00447C] hover:underline underline-offset-4 font-bold"
-                  >
-                    Audited Annual Financial Report →
-                  </button>
+                  {policyLinks.map((link) => {
+                    const externalHref = sanitizeExternalUrl(pages[link.id]?.externalUrl);
+                    if (externalHref) {
+                      return (
+                        <a
+                          key={link.id}
+                          href={externalHref}
+                          target="_top"
+                          rel="noopener noreferrer"
+                          className="text-left text-[#00447C] hover:underline underline-offset-4 font-bold"
+                        >
+                          {link.label}
+                        </a>
+                      );
+                    }
+                    return (
+                      <button
+                        key={link.id}
+                        type="button"
+                        onClick={() => onOpenPage(link.id)}
+                        className="text-left text-[#00447C] hover:underline underline-offset-4 font-bold"
+                      >
+                        {link.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -207,13 +253,24 @@ export const NewsAndFieldSchool: React.FC<NewsAndFieldSchoolProps> = ({
                 <p className="text-[11px] font-bold leading-snug mb-2.5">
                   {fieldSchool.footerNote}
                 </p>
-                <button
-                  type="button"
-                  onClick={onOpenFieldSchool}
-                  className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-[#00447C] transition-colors"
-                >
-                  View Full 2027 Syllabus
-                </button>
+                {fieldSchoolHref ? (
+                  <a
+                    href={fieldSchoolHref}
+                    target="_top"
+                    rel="noopener noreferrer"
+                    className="inline-block px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-[#00447C] transition-colors"
+                  >
+                    Explore Official Field Schools
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onOpenFieldSchool}
+                    className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#111111] text-white hover:bg-[#00447C] transition-colors"
+                  >
+                    Explore Field Schools
+                  </button>
+                )}
               </div>
             </div>
           </aside>

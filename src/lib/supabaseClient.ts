@@ -55,6 +55,23 @@ export function sanitizeImageUrl(url: string, fallback = ''): string {
 }
 
 /**
+ * Validates external redirect URLs so only http: and https: destinations are permitted.
+ */
+export function sanitizeExternalUrl(url?: string): string | undefined {
+  const trimmed = (url || '').trim();
+  if (!trimmed) return undefined;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
+
+/**
  * Deeply merges saved remote CMS JSON with DEFAULT_SITE_DATA so missing keys never break the UI.
  */
 export function mergeSiteData(partial: Partial<SiteCMSData> | null | undefined): SiteCMSData {
